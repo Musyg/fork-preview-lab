@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Header diagnostic</title>
+</head>
+<body>
+  <h1>Header diagnostic</h1>
+  <p>This page calls the diagnostic route of this preview and shows its report.</p>
+  <pre id="report">loading</pre>
+  <script>
+    fetch("/api/headers")
+      .then((r) => r.json())
+      .then((j) => {
+        document.getElementById("report").textContent = JSON.stringify(j, null, 2);
+      })
+      .catch((e) => {
+        document.getElementById("report").textContent = "error: " + e;
+      });
+  </script>
+</body>
+</html>
